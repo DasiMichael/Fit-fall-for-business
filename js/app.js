@@ -58,19 +58,22 @@
   setInterval(clock, 30000);
 
   /* ---------- screens ---------- */
-  /* A push stack. Hidden screens are inert; focus moves into the screen being shown before the others go inert. */
+  /* A push stack. Screens that aren't current are inert (and hidden once they've slid away); focus moves into the
+     screen being shown as soon as it's current, since a hidden screen can't take focus. */
   const ORDER = ['what', 'where', 'cash', 'report', 'details', 'map'];
   const screens = { what: $('stepWhat'), where: $('stepWhere'), cash: $('stepCash'), report: report, details: $('details'), map: mapScreen };
   const firstFocus = { what: 'whatTitle', where: 'whereTitle', cash: 'cashTitle', report: 'backBtn', details: 'detailsTitle', map: 'mapBack' };
   function show(name) {
     const at = ORDER.indexOf(name);
     screens[name].inert = false;
-    $(firstFocus[name]).focus({ preventScroll: true });
     ORDER.forEach((k, i) => {
       screens[k].dataset.pos = i === at ? 'current' : i === at - 1 ? 'past' : i < at ? 'far' : 'next';
       if (k !== name) screens[k].inert = true;
     });
+    $(firstFocus[name]).focus({ preventScroll: true });
     app.dataset.screen = name;
+    /* The ring only animates on the report. */
+    if (name === 'report') ring.start(); else ring.stop();
     if (name === 'where') { fitCard(); setTimeout(fitCard, 600); startLive(); }
     else if (where.ok) where.unwatch();   // only track you while you're choosing a spot
   }

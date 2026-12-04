@@ -109,7 +109,11 @@ svg { display: block; }
   position: absolute; inset: 0;
   display: flex; flex-direction: column;
   background: var(--bg);
-  transition: transform 0.55s var(--ease), opacity 0.55s var(--ease);
+  contain: layout style paint;
+  /* A screen that isn't the current one is hidden once it has finished sliding away: painted and animated
+     behind the current page it would cost frames on every scroll. */
+  visibility: hidden;
+  transition: transform 0.55s var(--ease), opacity 0.55s var(--ease), visibility 0s linear 0.55s;
 }
 /* Pages scroll on their own. A pull past either end is handled by js/pull.js (it stretches, springs back, and
    a long pull from the top reloads), so the browser's own overscroll is switched off to keep the two apart. */
@@ -123,7 +127,7 @@ svg { display: block; }
 /* A push stack: what → where → cash → report → map. Screens ahead wait off to the right;
    the one just behind slides back and dims, older ones fade out (data-pos is set in app.js). */
 .screen { transform: translateX(100%); }
-.screen[data-pos="current"] { transform: none; }
+.screen[data-pos="current"] { transform: none; visibility: visible; transition-delay: 0s; }
 .screen[data-pos="past"] { transform: translateX(-28%); opacity: 0.35; pointer-events: none; }
 .screen[data-pos="far"] { transform: translateX(-28%); opacity: 0; pointer-events: none; }
 
