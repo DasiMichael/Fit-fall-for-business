@@ -14,8 +14,8 @@ The five blend into a fit score out of 100. Two deal-breakers cap it: a shop tha
 
 ## The flow
 
-1. **What**: pick one or more businesses, or type your own. Your own is scored like the built-in business it works most like (guessed from its name; you can change it).
-2. **Where**: a real map of Lagos. Search a place, tap the map to drop a pin, drag the pin, or use your location. The six sample streets are marked, each with a dashed ring showing how far its data reaches (2.5 km).
+1. **What**: pick one or more businesses, or type your own. Nothing is picked for you. Your own is scored like the built-in business it works most like (guessed from its name; you can change it).
+2. **Where**: a real map of Lagos. It asks for your location and shows you as a live blue dot; the pin starts where you are and follows you (in steps of 50 m or more) until you tap the map, drag the pin, search, or pick a sample street. The locate button puts the pin back on you. If location is off, nothing is picked until you choose a spot. Location is only tracked while this step is open. The six sample streets are marked, each with a dashed ring showing how far its data reaches (2.5 km).
 3. **Cash**: set what you can put in, then check.
 
 A pin inside a ring uses that sample street's data, adjusted for where the pin is. A pin away from the main road gets fewer passers-by and cheaper rent. Nearer to dense streets, it gets more homes (and a few more rivals). Flood zones and jam spots near the pin change its flooding and traffic. The street the map says the pin is on decides whether it is on the main road. A pin outside every ring has no data yet: the card names the nearest sample area and offers to go there.

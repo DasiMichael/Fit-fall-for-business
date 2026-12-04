@@ -30,7 +30,8 @@
   /* The built-in businesses, before any of the user's own are added. */
   const BUILT_IN = D.BUSINESSES.slice();
 
-  const state = { bizs: ['pharmacy'], loc: 'yaba', budget: 8, results: [], result: null, active: 0, timer: null, run: 0 };
+  /* Nothing is picked until you pick it. follow: the pin goes where you are until you put it somewhere else. */
+  const state = { bizs: [], loc: null, follow: true, budget: 8, results: [], result: null, active: 0, timer: null, run: 0 };
   const LV = FF.live, FIELD = FF.field;
 
   const app = $('app'), report = $('report'), mapScreen = $('mapScreen');
@@ -70,7 +71,8 @@
       if (k !== name) screens[k].inert = true;
     });
     app.dataset.screen = name;
-    if (name === 'where') { fitCard(); setTimeout(fitCard, 600); }
+    if (name === 'where') { fitCard(); setTimeout(fitCard, 600); startLive(); }
+    else if (where.ok) where.unwatch();   // only track you while you're choosing a spot
   }
 
   /* ---------- step 1: what ---------- */
@@ -207,7 +209,8 @@
   /* A pin within a few steps of a sample street is that street. */
   function pickSpot(lat, lng, name, how) {
     const near = M.nearest(lat, lng);
-    state.place = { lat, lng, name: name || null };
+    if (how !== 'live') setFollow(false);
+    state.place = { lat, lng, name: name || null, live: how === 'live' };
     state.outside = null;
     if (how === 'spot' || near.dist <= 60) {
       state.loc = near.location.id;
@@ -215,7 +218,7 @@
       where.setPin(near.location.lat, near.location.lng);
       if (how === 'spot') where.flyTo(near.location.lat, near.location.lng, 16);
     } else {
-      const L = M.pinLocation(lat, lng, name || 'Dropped pin');
+      const L = M.pinLocation(lat, lng, placeName());
       if (L) { registerPin(L); state.loc = 'pin'; }
       else { state.loc = null; state.outside = near; }
     }
@@ -230,15 +233,53 @@
     if (!p) return;
     if (!p.name) p.name = name;
     if (state.loc === 'pin') {
-      const L = M.pinLocation(p.lat, p.lng, p.name || 'Dropped pin', road);
+      const L = M.pinLocation(p.lat, p.lng, placeName(), road);
       if (L) registerPin(L);
     }
     syncSelection();
   }
 
+  /* What to call the spot before (or without) a street name. */
+  const placeName = () => state.place && state.place.name || (state.place && state.place.live ? 'Your location' : 'Dropped pin');
+
+  /* ---------- you, live ---------- */
+  /* While you're on this step the map follows the device's position. The pin goes where you are until you
+     tap, drag, search or pick a sample street; the locate button puts it back on you. */
+  let live = null, livePicked = null, liveFailed = false;
+  const metres = (a, b) => Math.hypot((b.lng - a.lng) * 111320 * Math.cos(a.lat * Math.PI / 180), (b.lat - a.lat) * 110540);
+  function setFollow(on) {
+    state.follow = on;
+    $('locateBtn').classList.toggle('on', on && !!live);
+    $('locateBtn').setAttribute('aria-pressed', String(on && !!live));
+  }
+  function startLive() {
+    if (!where.ok) return;
+    if (!live && state.follow && !liveFailed) renderPlace();
+    where.watch(onLiveFix, onLiveFail);
+  }
+  function onLiveFix(p) {
+    const first = !live;
+    live = p; liveFailed = false;
+    setFollow(state.follow);
+    if (!state.follow || app.dataset.screen !== 'where') return;
+    if (livePicked && metres(livePicked, p) < 50) return;   // GPS wobbles; only move for a real step
+    livePicked = p;
+    if (first) where.flyTo(p.lat, p.lng, 16); else where.map.panTo([p.lat, p.lng]);
+    where.pick(p.lat, p.lng, null, 'live');
+  }
+  function onLiveFail(err) {
+    if (live || liveFailed) return;     // a missed fix after a good one keeps the last; say it once
+    liveFailed = true;
+    if (state.follow && !state.loc && !state.outside) {
+      toast(err && err.code === 1 ? 'Location is off. Tap the map to pick a spot.' : 'Couldn’t find you. Tap the map to pick a spot.');
+      renderPlace();
+    }
+  }
+
   /* Moving to a sample street from elsewhere (the report's "other streets"). */
   function moveToSample(id) {
     const l = find(SAMPLES, id);
+    setFollow(false);
     state.loc = id; state.place = null; state.outside = null;
     if (where.ok) where.setPin(l.lat, l.lng, true);
   }
@@ -261,8 +302,12 @@
     } else if (state.outside) {
       const o = state.outside;
       row.innerHTML = `<span class="row-ico">${icon('pin')}</span>
-        <span class="row-main"><span class="row-title">${esc(state.place && state.place.name || 'Dropped pin')}</span><span class="row-sub">No sample data here yet. Nearest: ${esc(o.location.area)}, ${km(o.dist)}</span></span>
+        <span class="row-main"><span class="row-title">${esc(placeName())}</span><span class="row-sub">No sample data here yet. Nearest: ${esc(o.location.area)}, ${km(o.dist)}</span></span>
         <button class="go-btn" type="button" data-go-sample="${o.location.id}">Go there</button>`;
+    } else {
+      const finding = where.ok && state.follow && !live && !liveFailed && app.dataset.screen === 'where';
+      row.innerHTML = `<span class="row-ico">${icon('pin')}</span>
+        <span class="row-main"><span class="row-title">${finding ? 'Finding your location…' : 'Tap the map to pick a spot'}</span><span class="row-sub">${finding ? 'Or tap the map, search, or pick a sample street' : 'Or search, or pick a sample street below'}</span></span>`;
     }
     $('spotChips').querySelectorAll('[data-loc]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.loc === state.loc)));
   }
@@ -285,8 +330,16 @@
   $('zoomOut').addEventListener('click', () => where.ok && where.zoom(-1));
   $('locateBtn').addEventListener('click', () => {
     if (!where.ok) return;
-    toast('Finding you…');
-    where.locate().then((p) => { where.flyTo(p.lat, p.lng, 16); where.pick(p.lat, p.lng, null, 'locate'); }, () => toast('Couldn’t find your location'));
+    setFollow(true);
+    if (live) {
+      livePicked = live;
+      where.flyTo(live.lat, live.lng, 16);
+      where.pick(live.lat, live.lng, null, 'live');
+    } else {
+      liveFailed = false;
+      toast('Finding you…');
+      startLive();
+    }
   });
 
   /* Search: the sample streets match as you type; the map's places come when you press search. */
@@ -351,8 +404,6 @@
   if (where.ok) where.onMove = () => { if (document.activeElement !== searchInput) closeResults(); };
 
   if (where.ok) {
-    const start = find(SAMPLES, state.loc);
-    where.setPin(start.lat, start.lng);
     requestAnimationFrame(() => { fitCard(); where.fitAll(); });
   } else {
     $('whereFallback').hidden = false;
@@ -417,7 +468,7 @@
     $('whatNext').disabled = !n;
     $('whatNext').textContent = !n ? 'Pick at least one' : n === 1 ? 'Next' : `Next · ${n} ideas`;
     $('whereNext').disabled = !state.loc;
-    $('whereNext').textContent = state.loc ? 'Next' : 'Pick a spot in a sample area';
+    $('whereNext').textContent = state.loc ? 'Next' : state.outside ? 'Pick a spot in a sample area' : 'Pick a spot';
     renderPlace();
     renderSummary();
   }

@@ -120,7 +120,7 @@ svg { display: block; }
 
 /* A push stack: what → where → cash → report → map. Screens ahead wait off to the right;
    the one just behind slides back and dims, older ones fade out (data-pos is set in app.js). */
-.screen { transform: translateX(100%); box-shadow: -24px 0 48px rgba(0, 0, 0, 0.6); }
+.screen { transform: translateX(100%); }
 .screen[data-pos="current"] { transform: none; }
 .screen[data-pos="past"] { transform: translateX(-28%); opacity: 0.35; pointer-events: none; }
 .screen[data-pos="far"] { transform: translateX(-28%); opacity: 0; pointer-events: none; }
@@ -625,6 +625,20 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
 .leaflet-dragging .pin-marker .pin-body, .pin-marker.leaflet-drag-target .pin-body { transform: translateY(-10px); transition: transform 0.15s; }
 @keyframes pin-drop { from { transform: translateY(-34px); opacity: 0; } 60% { opacity: 1; } to { transform: none; } }
 @keyframes pin-shadow { from { transform: scale(0.3); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* You, live: a blue dot that moves as you do. */
+.me-marker { overflow: visible; }
+.me-dot {
+  position: absolute; inset: 0; border-radius: 50%; background: #0a84ff;
+  border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+.me-dot::after {
+  content: ""; position: absolute; inset: -9px; border-radius: 50%;
+  background: rgba(10, 132, 255, 0.35); animation: me-pulse 2s ease-out infinite;
+}
+@keyframes me-pulse { from { transform: scale(0.4); opacity: 1; } to { transform: scale(1.3); opacity: 0; } }
+#locateBtn svg { color: #fff; }
+#locateBtn.on svg { color: #0a84ff; stroke: #0a84ff; }
 
 /* The card at the bottom: where your pin is, the sample streets, and Next. */
 .where-card {

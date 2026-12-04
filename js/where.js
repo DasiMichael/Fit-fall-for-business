@@ -48,11 +48,11 @@
       }).on('click', function () { self.pick(s.lat, s.lng, null, 'spot'); }).addTo(map);
     });
 
-    /* Your pin: tap the map to drop it, drag it to move it. */
+    /* Your pin: tap the map to drop it, drag it to move it. It stays off the map until there's a spot. */
     this.pin = L.marker([opts.spots[0].lat, opts.spots[0].lng], {
       draggable: true, keyboard: false, zIndexOffset: 1000,
       icon: L.divIcon({ className: 'pin-marker', html: '<span class="pin-body"><span class="pin-head"><i></i></span></span><span class="pin-shadow"></span>', iconSize: [34, 46], iconAnchor: [17, 42] })
-    }).addTo(map);
+    });
     this.pin.on('dragend', function () { var p = self.pin.getLatLng(); self.pick(p.lat, p.lng, null, 'drag'); });
 
     /* A single tap drops the pin; a double tap zooms, as maps do. */
@@ -74,6 +74,7 @@
   /* Move the pin without telling anyone (the app already knows). */
   WhereMap.prototype.setPin = function (lat, lng, fly) {
     this.pin.setLatLng([lat, lng]);
+    if (!this.map.hasLayer(this.pin)) this.pin.addTo(this.map);
     if (fly) this.map.flyTo([lat, lng], Math.max(this.map.getZoom(), 15.5), { duration: 0.8 });
   };
 
@@ -86,7 +87,7 @@
   /* Drop the pin, tell the app, then look up the street it landed on. */
   WhereMap.prototype.pick = function (lat, lng, name, how) {
     var self = this, token = ++this.token;
-    this.pin.setLatLng([lat, lng]);
+    this.setPin(lat, lng);
     var el = this.pin.getElement();
     if (el && how !== 'drag') { el.classList.remove('dropping'); void el.offsetWidth; el.classList.add('dropping'); }
     this.opts.onPick(lat, lng, name, how);
@@ -114,11 +115,34 @@
     });
   };
 
-  WhereMap.prototype.locate = function () {
-    return new Promise(function (resolve, reject) {
-      if (!navigator.geolocation) return reject(new Error('no geolocation'));
-      navigator.geolocation.getCurrentPosition(function (p) { resolve({ lat: p.coords.latitude, lng: p.coords.longitude }); }, reject, { enableHighAccuracy: true, timeout: 10000 });
-    });
+  /* Follow the device's position as it changes: a blue dot, and a faint ring for how sure the fix is.
+     onFix({ lat, lng, accuracy }) on every fix; onFail(error) if location is off or blocked. */
+  WhereMap.prototype.watch = function (onFix, onFail) {
+    var self = this;
+    if (this.watchId != null) return;
+    if (!navigator.geolocation) { onFail(new Error('no geolocation')); return; }
+    this.watchId = navigator.geolocation.watchPosition(function (p) {
+      var at = [p.coords.latitude, p.coords.longitude], acc = p.coords.accuracy || 0;
+      if (!self.me) {
+        self.meRing = L.circle(at, { radius: acc, interactive: false, stroke: false, fillColor: '#0a84ff', fillOpacity: 0.12 }).addTo(self.map);
+        self.me = L.marker(at, {
+          interactive: false, keyboard: false, zIndexOffset: 900,
+          icon: L.divIcon({ className: 'me-marker', html: '<span class="me-dot"></span>', iconSize: [18, 18], iconAnchor: [9, 9] })
+        }).addTo(self.map);
+      } else {
+        self.me.setLatLng(at);
+        self.meRing.setLatLng(at).setRadius(acc);
+      }
+      onFix({ lat: at[0], lng: at[1], accuracy: acc });
+    }, function (err) {
+      if (err.code === 1) self.unwatch();   // refused: stop asking
+      onFail(err);
+    }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 });
+  };
+
+  WhereMap.prototype.unwatch = function () {
+    if (this.watchId != null) navigator.geolocation.clearWatch(this.watchId);
+    this.watchId = null;
   };
 
   window.FF = window.FF || {};
