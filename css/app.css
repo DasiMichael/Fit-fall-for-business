@@ -291,36 +291,7 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
 .nav-icon svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 
-/* Your ideas, best fit first: tap one to see its report. */
-.biz-switch {
-  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
-  margin: 16px calc(-1 * var(--pad)) 0; padding: 2px var(--pad) 4px; scroll-padding: 0 var(--pad);
-  transition: opacity 0.45s var(--ease);
-}
-.biz-switch::-webkit-scrollbar { display: none; }
-.biz-switch[hidden] { display: none; }
-.screen-report[data-state="scanning"] .biz-switch { opacity: 0; pointer-events: none; }
-.biz-chip {
-  position: relative; overflow: hidden; flex: none;
-  display: inline-flex; align-items: center; gap: 8px;
-  height: 40px; padding: 0 6px 0 12px; border-radius: 999px;
-  background: var(--surface); font-size: 14px; font-weight: 600; white-space: nowrap;
-  transition: transform 0.15s, box-shadow 0.3s;
-}
-.biz-chip::before { content: ""; position: absolute; inset: 0; background: var(--glow); opacity: 0; transition: opacity 0.3s; }
-.biz-chip > * { position: relative; }
-.biz-chip svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.biz-chip b {
-  min-width: 30px; height: 28px; padding: 0 8px; border-radius: 999px;
-  display: grid; place-items: center; background: rgba(255, 255, 255, 0.1);
-  font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;
-}
-.biz-chip:active { transform: scale(0.96); }
-.biz-chip[aria-selected="true"]::before { opacity: 1; }
-.biz-chip[aria-selected="true"] { box-shadow: 0 8px 22px rgba(255, 61, 110, 0.25); }
-.biz-chip[aria-selected="true"] b { background: rgba(0, 0, 0, 0.28); }
-
-.ring-wrap { position: relative; width: min(300px, 84%); aspect-ratio: 1; margin: 12px auto 0; }
+.ring-wrap { position: relative; width: min(300px, 84%); aspect-ratio: 1; margin: 20px auto 0; }
 .ring { width: 100%; height: 100%; display: block; }
 .ring-centre { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .ring-score, .ring-label, .ring-scan { transition: opacity 0.45s var(--ease), transform 0.45s var(--ease); }

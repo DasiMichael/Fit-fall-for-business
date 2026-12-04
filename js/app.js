@@ -512,7 +512,6 @@
       const results = state.bizs.map((id) => M.evaluate(state.loc, id, state.budget * 1e6)).sort((a, b) => b.score - a.score);
       state.results = results;
       state.result = results.find((x) => x.business.id === focusId) || results[0];
-      renderSwitch();
       reveal(state.result);
       if (liveMissed) toast('OpenStreetMap is slow. Showing sample data for now.');
     };
@@ -565,34 +564,17 @@
     ring.fill(r.score);
   }
 
-  /* Your ideas, best fit first. */
-  function renderSwitch() {
-    const sw = $('bizSwitch');
-    sw.hidden = state.results.length < 2;
-    sw.innerHTML = state.results.map((x) =>
-      `<button class="biz-chip" type="button" role="tab" aria-selected="${x === state.result}" data-biz="${x.business.id}" aria-label="${esc(x.business.name)}, fit score ${x.score}">${icon(iconOf(x.business))}<span>${esc(x.business.name)}</span><b>${x.score}</b></button>`
-    ).join('');
-  }
+  /* Your other ideas sit in a list further down; tap one to see its report. */
   function showIdea(id) {
     const r = state.results.find((x) => x.business.id === id);
     if (!r || r === state.result) return;
     state.result = r;
-    $('bizSwitch').querySelectorAll('[data-biz]').forEach((el) => el.setAttribute('aria-selected', String(el.dataset.biz === id)));
     reveal(r);
+    $('reportScroll').scrollTo({ top: 0, behavior: 'smooth' });
   }
-  $('bizSwitch').addEventListener('click', (e) => {
+  $('mine').addEventListener('click', (e) => {
     const b = e.target.closest('[data-biz]');
-    if (!b) return;
-    showIdea(b.dataset.biz);
-    b.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
-  });
-  $('bizSwitch').addEventListener('keydown', (e) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    const chips = [...$('bizSwitch').children];
-    const i = chips.findIndex((c) => c.dataset.biz === state.result.business.id) + (e.key === 'ArrowRight' ? 1 : -1);
-    const next = chips[Math.max(0, Math.min(chips.length - 1, i))];
-    showIdea(next.dataset.biz);
-    next.focus();
+    if (b) showIdea(b.dataset.biz);
   });
 
   /* When the idea doesn't fit, say what does. */
@@ -792,8 +774,11 @@
   }
 
   function renderAlternatives(r) {
+    const mine = state.results.filter((x) => x !== r);
+    $('mineTitle').hidden = !mine.length;
+    $('mine').innerHTML = mine.map((x) => altRow(x, 'biz', r.score)).join('');
     const alts = M.alternatives(r.location.id, r.business.id, r.budget);
-    const here = alts.here.filter((a) => !state.bizs.includes(a.business.id)).slice(0, 3);
+    const here =alts.here.filter((a) => !state.bizs.includes(a.business.id)).slice(0, 3);
     $('altHereTitle').hidden = !here.length;
     $('altHere').innerHTML = here.map((a) => altRow(a, 'biz', r.score)).join('');
     $('altElse').innerHTML = alts.elsewhere.slice(0, 3).map((a) => altRow(a, 'loc', r.score)).join('');
