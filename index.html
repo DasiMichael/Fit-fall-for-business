@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Footfall checks a street before a small business spends a naira: demand, spending power, competition, friction and payback.">
+  <title>Footfall</title>
+  <meta name="description" content="Check the street before you spend a naira: demand, spending power, competition, friction and payback for a business idea on a Lagos street.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Footfall">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="stage">
+
+    <aside class="about" aria-label="About this prototype">
+      <div class="about-mark" aria-hidden="true"></div>
+      <h1>Footfall</h1>
+      <p class="about-lede">Check the street before you spend a naira.</p>
+      <p>Most small shops don’t fail because the owner is lazy. They fail because the idea doesn’t fit the street: who lives there, what they spend each week, who already sells it, and what the road costs to run on.</p>
+      <ul>
+        <li><b>Demand</b> how much of it is bought within a 10-minute walk</li>
+        <li><b>Spending power</b> whether homes spend enough on it to be regulars</li>
+        <li><b>Competition</b> how many shops the street can carry, against how many are open</li>
+        <li><b>Friction</b> power, flooding, traffic and street dues, in naira</li>
+        <li><b>Payback</b> how long until the cash to open comes back</li>
+      </ul>
+      <p class="about-note">Prototype. Sample data for six Lagos streets; figures are illustrative, not measured.</p>
+    </aside>
+
+    <div class="device-shell">
+    <div class="device">
+      <div class="island" aria-hidden="true"></div>
+      <div class="statusbar" aria-hidden="true">
+        <span class="sb-time" id="sbTime">10:07</span>
+        <span class="sb-icons">
+          <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .4 10.4 10.4 0 0 0 .8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.5 1.3l1.2-1.3A7 7 0 0 0 8 4a7 7 0 0 0-4.7 1.8l1.2 1.3c1-.8 2.2-1.3 3.5-1.3zm0 3.5c.5 0 1 .2 1.3.5L8 11.2 6.7 9.8c.4-.3.8-.5 1.3-.5z"/></svg>
+          <span class="sb-batt"><span>91</span></span>
+        </span>
+      </div>
+
+      <main class="app" id="app" data-screen="home">
+
+        <!-- Step 1: what -->
+        <section class="screen screen-step" id="stepWhat" data-pos="current" aria-label="Step 1 of 3: what you are opening">
+          <div class="scroll">
+            <header class="home-top">
+              <span class="brand"><span class="brand-dot" aria-hidden="true"></span>Footfall</span>
+              <span class="chip-city">Lagos</span>
+            </header>
+
+            <h2 class="home-title" id="whatTitle" tabindex="-1">What are you opening?</h2>
+            <p class="home-lede">Pick one or more. We rank them on the street.</p>
+
+            <div class="pills" id="bizPills" role="group" aria-label="Businesses"></div>
+
+            <h3 class="section-label">Something else?</h3>
+            <form class="add" id="addForm" autocomplete="off">
+              <input class="add-input" id="addInput" type="text" maxlength="32" placeholder="Bakery, tailor, car wash…" aria-label="Your own business" enterkeyhint="done">
+              <button class="add-btn" id="addBtn" type="submit" disabled>Add</button>
+            </form>
+            <div class="rows" id="customRows"></div>
+          </div>
+
+          <div class="cta-bar">
+            <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+            <button class="cta" id="whatNext" type="button">Next</button>
+          </div>
+        </section>
+
+        <!-- Step 2: where. A real map: search, tap to drop a pin, drag it, or use your location. -->
+        <section class="screen screen-where" id="stepWhere" data-pos="next" aria-label="Step 2 of 3: where" inert>
+          <div class="where-map" id="whereMap" aria-label="Map of Lagos. Tap to drop your pin."></div>
+          <p class="where-fallback" id="whereFallback" hidden>The map couldn’t load. Pick a sample street below.</p>
+
+          <div class="where-top">
+            <button class="float-btn" type="button" data-back="what" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <form class="search" id="searchForm" role="search" autocomplete="off">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>
+              <input id="searchInput" type="search" placeholder="Search a place in Lagos" aria-label="Search a place in Lagos" aria-controls="searchResults" aria-expanded="false" enterkeyhint="search">
+              <button class="search-clear" id="searchClear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+            </form>
+          </div>
+          <div class="search-results" id="searchResults" role="listbox" aria-label="Places" hidden></div>
+
+          <div class="where-card" id="whereCard">
+            <div class="where-fabs">
+              <button class="float-btn" id="locateBtn" type="button" aria-label="Use my location"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg></button>
+              <span class="zoom-pair">
+                <button class="float-btn" id="zoomIn" type="button" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
+                <button class="float-btn" id="zoomOut" type="button" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+              </span>
+            </div>
+
+            <h2 class="where-title" id="whereTitle" tabindex="-1">Where would you open?</h2>
+            <div class="row place" id="placeRow" aria-live="polite"></div>
+            <div class="spot-chips" id="spotChips" role="group" aria-label="Sample streets"></div>
+
+            <div class="steps" aria-hidden="true"><i class="done"></i><i class="on"></i><i></i></div>
+            <button class="cta" id="whereNext" type="button">Next</button>
+          </div>
+        </section>
+
+        <!-- Step 3: cash -->
+        <section class="screen screen-step" id="stepCash" data-pos="next" aria-label="Step 3 of 3: cash" inert>
+          <div class="scroll">
+            <nav class="nav step-nav">
+              <button class="nav-back" type="button" data-back="where"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+              <span class="chip-city">Lagos</span>
+            </nav>
+
+            <h2 class="home-title" id="cashTitle" tabindex="-1">How much can you put in?</h2>
+            <p class="home-lede">Cash for rent, fit-out and your first stock.</p>
+
+            <div class="budget">
+              <div class="budget-top">
+                <span class="budget-value" id="budgetValue">₦8M</span>
+              </div>
+              <input type="range" id="budget" min="1" max="30" step="0.5" value="8" aria-label="Cash you can put in, in millions of naira">
+              <div class="budget-scale" aria-hidden="true"><span>₦1M</span><span>₦30M</span></div>
+            </div>
+
+            <h3 class="section-label">You’re checking</h3>
+            <div class="rows" id="summaryRows"></div>
+
+            <p class="fineprint">Shops, banks and roads are read live from OpenStreetMap. Homes, spending and rents are sample data for six Lagos streets.</p>
+          </div>
+
+          <div class="cta-bar">
+            <div class="steps" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="on"></i></div>
+            <button class="cta" id="checkBtn" type="button">Check this street</button>
+          </div>
+        </section>
+
+        <!-- Report -->
+        <section class="screen screen-report" id="report" data-pos="next" aria-label="Street report" inert>
+          <div class="scroll" id="reportScroll">
+            <nav class="nav">
+              <button class="nav-back" id="backBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+              <span class="nav-actions">
+                <button class="nav-icon" id="mapBtn" type="button" aria-label="Street map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5L3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/></svg></button>
+                <button class="nav-icon" id="shareBtn" type="button" aria-label="Copy summary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
+              </span>
+            </nav>
+
+            <p class="context" id="context"></p>
+            <div class="biz-switch" id="bizSwitch" role="tablist" aria-label="Your ideas, best fit first" hidden></div>
+
+            <div class="ring-wrap">
+              <canvas class="ring" id="ring" aria-hidden="true"></canvas>
+              <div class="ring-centre">
+                <div class="ring-scan" id="ringScan">Checking<br>the street</div>
+                <div class="ring-score" id="ringScore"><span id="scoreNum">0</span><small>/100</small></div>
+                <div class="ring-label" id="ringLabel">Fit score</div>
+              </div>
+            </div>
+
+            <div class="verdict" id="verdict" aria-live="polite">
+              <p class="scan-step" id="scanStep"></p>
+              <h2 class="verdict-title" id="verdictTitle"></h2>
+              <p class="verdict-text" id="verdictText"></p>
+            </div>
+
+            <div class="results" id="results">
+              <div class="cards" id="cards" role="region" aria-roledescription="carousel" aria-label="Five checks"></div>
+              <div class="pager" id="pager" role="tablist" aria-label="Choose a check"></div>
+
+              <div class="section-head">
+                <h3 class="section-label" id="listTitle"></h3>
+                <button class="section-link" id="mapLink" type="button">See on map</button>
+              </div>
+              <div class="rows rows-static" id="pillarRows"></div>
+              <div class="sources" id="listSources" aria-label="Where these numbers come from"></div>
+
+              <h3 class="section-label" id="fieldTitle">Seen it yourself?</h3>
+              <form class="field-card" id="fieldForm" novalidate aria-labelledby="fieldTitle">
+                <p class="field-lead" id="fieldLead"></p>
+                <label class="field-input"><span id="fieldRivalsLabel">Rivals you counted within a 10-minute walk</span><input id="fieldRivals" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 4"></label>
+                <label class="field-input"><span>Shop rent you were quoted, ₦ a year</span><input id="fieldRent" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 2,500,000 or 2.5m"></label>
+                <label class="field-input"><span>Note</span><input id="fieldNote" type="text" maxlength="140" autocomplete="off" placeholder="e.g. 3 frozen fish sellers by the bus stop"></label>
+                <p class="field-error" id="fieldError" role="alert" hidden></p>
+                <button class="cta field-save" type="submit">Save and re-check</button>
+                <button class="field-clear" id="fieldClear" type="button" hidden>Remove my check</button>
+                <p class="field-fine">Kept on this device only.</p>
+              </form>
+
+              <h3 class="section-label" id="altHereTitle">Other ideas for this street</h3>
+              <div class="rows" id="altHere"></div>
+
+              <h3 class="section-label" id="altElseTitle"></h3>
+              <div class="rows" id="altElse"></div>
+
+              <p class="fineprint">Numbers marked OpenStreetMap are live. The rest are sample data for a prototype, not measured.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Street map: full screen, with a sheet that slides up over it -->
+        <section class="screen screen-map" id="mapScreen" data-pos="next" aria-label="Street map" inert>
+          <div class="map-stage" id="mapStage">
+            <canvas class="map" id="map" role="img"></canvas>
+          </div>
+
+          <div class="map-top" id="mapTop">
+            <button class="float-btn" id="mapBack" type="button" aria-label="Back to report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <p class="map-title"><i aria-hidden="true"></i><span id="mapContext"></span></p>
+          </div>
+
+          <div class="sheet" id="sheet">
+            <button class="sheet-grab" id="sheetGrab" type="button" aria-label="Show more" aria-controls="sheetScroll" aria-expanded="false"></button>
+            <div class="sheet-scroll" id="sheetScroll">
+              <div class="segmented" id="layers" role="tablist" aria-label="Map layer">
+                <span class="seg-thumb" aria-hidden="true"></span>
+                <button type="button" role="tab" data-layer="rivals">Rivals</button>
+                <button type="button" role="tab" data-layer="buyers">Buyers</button>
+                <button type="button" role="tab" data-layer="friction">Friction</button>
+              </div>
+              <div class="legend" id="legend" aria-hidden="true"></div>
+              <div class="stats" id="mapStats"></div>
+
+              <h3 class="section-label" id="mapListTitle"></h3>
+              <div class="rows" id="mapRows"></div>
+
+              <p class="fineprint">A sketch, not to survey scale. Rivals found on OpenStreetMap sit where they are; the rest is drawn from sample data. The dotted ring is 800 m, about a 10-minute walk.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+      <div class="home-indicator" aria-hidden="true"></div>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/live.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/ring.js"></script>
+  <script src="js/map.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/where.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

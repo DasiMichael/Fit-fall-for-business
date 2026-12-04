@@ -1,0 +1,10 @@
+# Local tools and settings
+.claude/
+.vercel/
+.env*
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
