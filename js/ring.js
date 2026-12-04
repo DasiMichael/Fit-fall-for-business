@@ -26,12 +26,26 @@
     this.mode = 'idle';
     this.p = 0;
     this.running = false;
+    this.wanted = false;               // asked to animate; it only runs while the canvas is on screen
+    this.visible = true;
+    this.last = 0;
     this.onProgress = null;
     this._tick = this._tick.bind(this);
     this.build();
     var self = this;
     window.addEventListener('resize', function () { self.build(); self.drawOnce(); });
+    /* Off screen (scrolled away, or on another screen) there is nothing to draw: don't take frames from scrolling. */
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        self.visible = entries[entries.length - 1].isIntersecting;
+        if (self.visible && self.wanted) self.start();
+      }).observe(canvas);
+    }
   }
+
+  /* Dot colours by opacity (in 1/50ths), so the hot loop builds no strings. */
+  var WHITES = [];
+  for (var s = 0; s <= 50; s++) WHITES.push('rgba(255,255,255,' + (s / 50) + ')');
 
   Ring.prototype.build = function () {
     var size = this.canvas.clientWidth || 300;
@@ -82,14 +96,20 @@
   };
 
   Ring.prototype.start = function () {
-    if (this.running) return;
+    this.wanted = true;
+    if (this.running || !this.visible) return;
     this.running = true;
     requestAnimationFrame(this._tick);
   };
-  Ring.prototype.stop = function () { this.running = false; };
+  Ring.prototype.stop = function () { this.wanted = false; this.running = false; };
 
   Ring.prototype._tick = function (now) {
     if (!this.running) return;
+    if (!this.visible) { this.running = false; return; }   // restarts when it scrolls back into view
+    var settled = this.mode === 'fill' && now - this.t0 >= this.dur;
+    /* Once the fill is done only the faint twinkle is left: a slower pace is plenty, and leaves the frames to scrolling. */
+    if (settled && now - this.last < 66) { requestAnimationFrame(this._tick); return; }
+    this.last = now;
     if (this.mode === 'fill' && this.dur > 0) {
       var t = Math.min(1, (now - this.t0) / this.dur);
       this.p = this.from + (this.target - this.from) * easeOut(t);
@@ -97,7 +117,7 @@
     }
     this.draw(now);
     /* Keep drawing for the twinkle unless motion is reduced and the fill has finished. */
-    if (reduced && this.mode === 'fill' && now - this.t0 >= this.dur) { this.running = false; if (this.onProgress) this.onProgress(1); return; }
+    if (reduced && settled) { this.running = false; if (this.onProgress) this.onProgress(1); return; }
     requestAnimationFrame(this._tick);
   };
 
@@ -140,7 +160,7 @@
         rad = rad * (1.25 + 0.6 * warm);
       } else {
         ctx.shadowBlur = 0;
-        ctx.fillStyle = 'rgba(255,255,255,' + Math.max(0, Math.min(1, alpha)) + ')';
+        ctx.fillStyle = WHITES[Math.round(Math.max(0, Math.min(1, alpha)) * 50)];
       }
       ctx.beginPath();
       ctx.arc(x, y, rad, 0, TAU);

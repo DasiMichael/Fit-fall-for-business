@@ -111,8 +111,9 @@ svg { display: block; }
   background: var(--bg);
   transition: transform 0.55s var(--ease), opacity 0.55s var(--ease);
 }
+/* Pages scroll freely and hand a pull past the top to the browser, so Chrome's drag-down-to-reload works. */
 .scroll {
-  flex: 1; overflow-y: auto; overscroll-behavior: contain;
+  flex: 1; overflow-y: auto; overscroll-behavior-y: auto; -webkit-overflow-scrolling: touch;
   padding: var(--top) var(--pad) 64px;
   scrollbar-width: none;
 }
@@ -320,7 +321,7 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
 .cards {
   position: relative;
   display: flex; gap: 16px;
-  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
   margin: 0 calc(-1 * var(--pad));
   padding: 8px calc(50% - var(--card-w) / 2) 16px;
   cursor: grab;
@@ -370,7 +371,7 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
 /* The map fills the screen. Controls float over it; a sheet slides up from the bottom.
    As the sheet grows, the map glides up so the site stays in the middle of what's left. */
 .screen-map { background: #000; }
-.map-stage { position: absolute; inset: 0; transition: transform 0.5s var(--ease); will-change: transform; }
+.map-stage { position: absolute; inset: 0; transition: transform 0.5s var(--ease); will-change: transform; touch-action: none; }
 .map { display: block; width: 100%; height: 100%; cursor: pointer; }
 
 .map-top {
@@ -609,7 +610,7 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
 
 /* The card at the bottom: where your pin is, the sample streets, and Next. */
 .where-card {
-  position: absolute; z-index: 1000; left: 0; right: 0; bottom: 0;
+  position: absolute; z-index: 1000; left: 0; right: 0; bottom: 0; touch-action: none;
   padding: 26px 16px calc(34px + env(safe-area-inset-bottom));
   background: #0e0e10; border-radius: 28px 28px 0 0;
   box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.09), 0 -18px 44px rgba(0, 0, 0, 0.6);
@@ -633,7 +634,7 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
   background: #fff; color: #000; font-size: 13px; font-weight: 700;
 }
 .spot-chips {
-  display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none;
+  display: flex; gap: 10px; overflow-x: auto; overscroll-behavior: contain; touch-action: pan-x; scrollbar-width: none;
   margin: 16px -16px 0; padding: 0 16px 2px;
 }
 .spot-chips::-webkit-scrollbar { display: none; }
