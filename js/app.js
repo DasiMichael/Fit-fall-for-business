@@ -557,7 +557,6 @@
     renderAlternatives(r);
 
     $('verdictTitle').textContent = r.verdict;
-    $('verdictText').textContent = r.summary + suggestion(r);
     report.dataset.state = 'done';
 
     const num = $('scoreNum');
