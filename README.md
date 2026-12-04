@@ -78,5 +78,6 @@ On a phone, open the site and choose **Add to Home Screen** (Safari's share menu
 - `js/ring.js`: the dot ring (canvas).
 - `js/map.js`: the full-screen street map (canvas).
 - `js/where.js`: the Where map (Leaflet), place search and street names (Nominatim).
+- `js/pull.js`: pull past the end of a page. It stretches and springs back (top and bottom); a long pull from the top reloads the app. Touch only.
 - `js/app.js`: the steps, your own businesses, the report, field checks, the map sheet and the check flow.
 - `css/app.css`: the design system. Black ground, `#1c1c1e` rows, one warm magenta-to-orange glow on the focused card.

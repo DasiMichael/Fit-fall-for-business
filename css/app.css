@@ -111,9 +111,10 @@ svg { display: block; }
   background: var(--bg);
   transition: transform 0.55s var(--ease), opacity 0.55s var(--ease);
 }
-/* Pages scroll freely and hand a pull past the top to the browser, so Chrome's drag-down-to-reload works. */
+/* Pages scroll on their own. A pull past either end is handled by js/pull.js (it stretches, springs back, and
+   a long pull from the top reloads), so the browser's own overscroll is switched off to keep the two apart. */
 .scroll {
-  flex: 1; overflow-y: auto; overscroll-behavior-y: auto; -webkit-overflow-scrolling: touch;
+  flex: 1; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch;
   padding: var(--top) var(--pad) 64px;
   scrollbar-width: none;
 }
@@ -125,6 +126,24 @@ svg { display: block; }
 .screen[data-pos="current"] { transform: none; }
 .screen[data-pos="past"] { transform: translateX(-28%); opacity: 0.35; pointer-events: none; }
 .screen[data-pos="far"] { transform: translateX(-28%); opacity: 0; pointer-events: none; }
+
+/* Pull down from the top of a page to reload (see js/pull.js). */
+.ptr {
+  position: absolute; z-index: 30; top: 0; left: 50%; width: 36px; height: 36px; margin-left: -18px;
+  border-radius: 50%; background: var(--surface-2); color: #fff;
+  display: grid; place-items: center; opacity: 0; pointer-events: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  will-change: transform, opacity;
+}
+.ptr svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s var(--ease); }
+.ptr.ready svg { transform: rotate(180deg); }
+.ptr.busy svg { display: none; }
+.ptr.busy::after {
+  content: ""; width: 16px; height: 16px; border-radius: 50%;
+  border: 2.4px solid rgba(255, 255, 255, 0.25); border-top-color: var(--warm);
+  animation: ptr-spin 0.7s linear infinite;
+}
+@keyframes ptr-spin { to { transform: rotate(360deg); } }
 
 /* ---------- shared parts ---------- */
 
@@ -379,9 +398,9 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
   display: flex; align-items: center; gap: 10px; pointer-events: none;
 }
 .map-top > * { pointer-events: auto; }
+/* No backdrop blur anywhere: it makes the phone re-blur what's behind on every scrolled or panned frame. */
 .float-btn, .map-title {
-  background: rgba(28, 28, 30, 0.86);
-  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  background: rgba(28, 28, 30, 0.95);
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
@@ -455,7 +474,7 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
   position: absolute; z-index: 50; left: 50%; bottom: 44px;
   transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
   padding: 10px 16px; border-radius: 999px; white-space: nowrap;
-  background: rgba(44, 44, 46, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  background: rgba(44, 44, 46, 0.97);
   font-size: 14px; font-weight: 600;
   transition: opacity 0.3s, transform 0.3s var(--ease);
 }
@@ -526,7 +545,7 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
 .search {
   flex: 1; min-width: 0; height: 48px; padding: 0 6px 0 14px; border-radius: 24px;
   display: flex; align-items: center; gap: 10px;
-  background: rgba(28, 28, 30, 0.92); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  background: rgba(28, 28, 30, 0.96);
   border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
   transition: border-color 0.2s;
 }
@@ -546,7 +565,7 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
   position: absolute; z-index: 1001; top: calc(var(--top) + 58px); left: 16px; right: 16px;
   max-height: 56%; overflow-y: auto; scrollbar-width: none;
   padding: 6px; border-radius: 20px;
-  background: rgba(28, 28, 30, 0.97); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  background: rgba(28, 28, 30, 0.98);
   border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
 }
 .search-results[hidden] { display: none; }
