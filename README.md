@@ -56,7 +56,17 @@ A launch needs its own tile, search and Overpass provider (or its own Overpass s
 
 ## Deploy
 
-A static site with no build step: Vercel serves the folder as it is. `vercel.json` adds a few safety headers and allows location access for the "use my location" button. Every push to `main` deploys.
+Live at https://fit-fall-for-business.vercel.app (Vercel project `fit-fall-for-business`).
+
+A static site with no build step: Vercel serves the folder as it is. `vercel.json` adds a few safety headers and allows location access for the "use my location" button. `.vercelignore` keeps local files (`.env*`, `.vercel`, `.claude`, `serve.ps1`) out of uploads.
+
+To deploy from this folder:
+
+```powershell
+vercel deploy --prod --scope dasi-michael
+```
+
+Once the GitHub repo is connected to the Vercel project, every push to `main` deploys by itself.
 
 On a phone, open the site and choose **Add to Home Screen** (Safari's share menu, or Chrome's menu). It opens full screen like an app, with its own icon (`icons/`, described in `manifest.webmanifest`).
 
