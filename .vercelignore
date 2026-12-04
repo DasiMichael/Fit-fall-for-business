@@ -1,3 +1,5 @@
 .claude
 .git
+.vercel
+.env*
 serve.ps1
