@@ -65,8 +65,25 @@
     map.on('movestart', function () { if (self.onMove) self.onMove(); });
   }
 
+  /* The map fills the screen and the drawer covers its bottom (opts.inset() px): views aim at the part left free. */
+  WhereMap.prototype.inset = function () { return this.opts.inset ? this.opts.inset() : 0; };
+
+  WhereMap.prototype.aim = function (lat, lng, zoom) {
+    var inset = this.inset();
+    if (!inset) return [lat, lng];
+    var p = this.map.project([lat, lng], zoom);
+    p.y += inset / 2;                       // centre the map lower, so the spot sits mid-way in what's visible
+    var c = this.map.unproject(p, zoom);
+    return [c.lat, c.lng];
+  };
+
   WhereMap.prototype.fitAll = function () {
-    this.map.fitBounds(L.latLngBounds(this.opts.spots.map(function (s) { return [s.lat, s.lng]; })), { padding: [36, 36] });
+    this.map.fitBounds(L.latLngBounds(this.opts.spots.map(function (s) { return [s.lat, s.lng]; })),
+      { paddingTopLeft: [36, 36], paddingBottomRight: [36, 36 + this.inset()] });
+  };
+
+  WhereMap.prototype.panTo = function (lat, lng) {
+    this.map.panTo(this.aim(lat, lng, this.map.getZoom()));
   };
 
   WhereMap.prototype.refresh = function () { this.map.invalidateSize(); };
@@ -75,11 +92,12 @@
   WhereMap.prototype.setPin = function (lat, lng, fly) {
     this.pin.setLatLng([lat, lng]);
     if (!this.map.hasLayer(this.pin)) this.pin.addTo(this.map);
-    if (fly) this.map.flyTo([lat, lng], Math.max(this.map.getZoom(), 15.5), { duration: 0.8 });
+    if (fly) this.flyTo(lat, lng);
   };
 
   WhereMap.prototype.flyTo = function (lat, lng, zoom) {
-    this.map.flyTo([lat, lng], zoom || Math.max(this.map.getZoom(), 15.5), { duration: 0.8 });
+    var z = zoom || Math.max(this.map.getZoom(), 15.5);
+    this.map.flyTo(this.aim(lat, lng, z), z, { duration: 0.8 });
   };
 
   WhereMap.prototype.zoom = function (by) { this.map.setZoom(this.map.getZoom() + by); };

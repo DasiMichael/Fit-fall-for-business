@@ -93,7 +93,8 @@
           </div>
           <div class="search-results" id="searchResults" role="listbox" aria-label="Places" hidden></div>
 
-          <div class="where-card" id="whereCard">
+          <div class="where-card" id="whereCard" data-state="open">
+            <button class="drawer-grab" id="drawerGrab" type="button" aria-label="Show less" aria-expanded="true" aria-controls="whereCard"></button>
             <div class="where-fabs">
               <button class="float-btn" id="locateBtn" type="button" aria-label="Use my location"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg></button>
               <span class="zoom-pair">
@@ -102,11 +103,15 @@
               </span>
             </div>
 
-            <h2 class="where-title" id="whereTitle" tabindex="-1">Where would you open?</h2>
+            <!-- The drawer closes down to the street and Next: the title and the sample streets fold away. -->
+            <div class="fold"><div class="fold-in">
+              <h2 class="where-title" id="whereTitle" tabindex="-1">Where would you open?</h2>
+            </div></div>
             <div class="row place" id="placeRow" aria-live="polite"></div>
-            <div class="spot-chips" id="spotChips" role="group" aria-label="Sample streets"></div>
-
-            <div class="steps" aria-hidden="true"><i class="done"></i><i class="on"></i><i></i></div>
+            <div class="fold"><div class="fold-in">
+              <div class="spot-chips" id="spotChips" role="group" aria-label="Sample streets"></div>
+              <div class="steps" aria-hidden="true"><i class="done"></i><i class="on"></i><i></i></div>
+            </div></div>
             <button class="cta" id="whereNext" type="button">Next</button>
           </div>
         </section>

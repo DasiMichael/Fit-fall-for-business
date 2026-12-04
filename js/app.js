@@ -190,17 +190,78 @@
   const SAMPLES = D.LOCATIONS.filter((l) => !l.custom);
   const round10 = (m) => Math.round(m / 10) * 10;
   const km = (m) => m < 1000 ? round10(m) + ' m' : (m / 1000).toFixed(1) + ' km';
+  const card = $('whereCard');
+  let openH = 300;   // the drawer's height when it's fully open: the map aims its views above this
   const where = new FF.WhereMap($('whereMap'), {
     spots: SAMPLES.map((l) => ({ lat: l.lat, lng: l.lng, label: l.area })),
     cover: M.COVER,
+    inset: () => openH,
     onPick: pickSpot,
     onName: nameSpot
   });
-  const whereScreen = $('stepWhere'), card = $('whereCard');
+  /* The map credit rides on the drawer's top edge. */
+  if (where.ok) card.appendChild(where.map.attributionControl.getContainer());
 
-  /* The map stops at the card's rounded top edge. */
+  /* ---------- the Where drawer ---------- */
+  /* Drag it down (or tap the handle) to fold the title and the sample streets away, leaving the street and
+     Next; drag up to open it. It follows your finger, springs back past its ends, and settles by speed. */
+  const folds = [...card.querySelectorAll('.fold')], grabber = $('drawerGrab');
+  let drawer = 'open', foldH = 0, dd = null;
+  const stretch = (d, max) => (1 - 1 / (d / max + 1)) * max;
+
+  function setDrawer(state) {
+    drawer = state;
+    card.dataset.state = state;
+    folds.forEach((f) => { f.inert = state === 'closed'; });
+    grabber.setAttribute('aria-expanded', String(state === 'open'));
+    grabber.setAttribute('aria-label', state === 'open' ? 'Show less' : 'Show more');
+    card.classList.remove('dragging');
+    card.style.transform = '';
+    card.style.setProperty('--c', state === 'closed' ? 1 : 0);
+  }
+
+  card.addEventListener('pointerdown', (e) => {
+    if (e.button > 0 || !foldH) return;
+    if (e.target.closest('.spot-chips, .where-fabs, #whereNext, .go-btn')) return;
+    dd = { id: e.pointerId, y: e.clientY, c0: drawer === 'closed' ? 1 : 0, c: drawer === 'closed' ? 1 : 0, lastY: e.clientY, t: performance.now(), v: 0, moved: false, grab: !!e.target.closest('#drawerGrab') };
+    try { card.setPointerCapture(e.pointerId); } catch (err) { /* the pointer is already gone */ }
+  });
+  card.addEventListener('pointermove', (e) => {
+    if (!dd || e.pointerId !== dd.id) return;
+    const dy = (e.clientY - dd.y) / scale;
+    if (!dd.moved) {
+      if (Math.abs(dy) < 4) return;
+      dd.moved = true;
+      card.classList.add('dragging');
+    }
+    const now = performance.now();
+    if (now > dd.t) dd.v = 0.8 * dd.v + 0.2 * ((e.clientY - dd.lastY) / scale) / (now - dd.t);
+    dd.lastY = e.clientY; dd.t = now;
+    const raw = dd.c0 + dy / foldH;                  // 0 open ... 1 closed
+    dd.c = Math.max(0, Math.min(1, raw));
+    card.style.setProperty('--c', dd.c);
+    card.style.transform = raw > 1 ? `translateY(${stretch((raw - 1) * foldH, 56)}px)` : '';
+  });
+  function endDrawerDrag(e) {
+    if (!dd || e.pointerId !== dd.id) return;
+    const d = dd; dd = null;
+    if (!d.moved) { if (d.grab) setDrawer(drawer === 'open' ? 'closed' : 'open'); return; }   // a tap on the handle
+    setDrawer(Math.abs(d.v) > 0.35 ? (d.v > 0 ? 'closed' : 'open') : d.c > 0.5 ? 'closed' : 'open');
+  }
+  card.addEventListener('pointerup', endDrawerDrag);
+  card.addEventListener('pointercancel', endDrawerDrag);
+  /* Enter or Space on the handle (a keyboard "click" has no pointer behind it). */
+  grabber.addEventListener('click', (e) => { if (e.detail === 0) setDrawer(drawer === 'open' ? 'closed' : 'open'); });
+
+  /* The map fills the screen behind the drawer, so only the drawer's own size needs measuring. */
   function fitCard() {
-    whereScreen.style.setProperty('--card-h', card.offsetHeight + 'px');
+    foldH = 0;
+    folds.forEach((f) => {
+      const h = f.firstElementChild.offsetHeight;
+      f.style.setProperty('--fh', h + 'px');
+      foldH += h;
+    });
+    openH = card.offsetHeight + (drawer === 'closed' ? foldH : 0);
     if (where.ok) where.refresh();
   }
 
@@ -267,7 +328,7 @@
     if (!state.follow || app.dataset.screen !== 'where') return;
     if (livePicked && metres(livePicked, p) < 50) return;   // GPS wobbles; only move for a real step
     livePicked = p;
-    if (first) where.flyTo(p.lat, p.lng, 16); else where.map.panTo([p.lat, p.lng]);
+    if (first) where.flyTo(p.lat, p.lng, 16); else where.panTo(p.lat, p.lng);
     where.pick(p.lat, p.lng, null, 'live');
   }
   function onLiveFail(err) {
