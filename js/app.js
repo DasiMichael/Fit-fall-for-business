@@ -59,9 +59,9 @@
 
   /* ---------- screens ---------- */
   /* A push stack. Hidden screens are inert; focus moves into the screen being shown before the others go inert. */
-  const ORDER = ['what', 'where', 'cash', 'report', 'map'];
-  const screens = { what: $('stepWhat'), where: $('stepWhere'), cash: $('stepCash'), report: report, map: mapScreen };
-  const firstFocus = { what: 'whatTitle', where: 'whereTitle', cash: 'cashTitle', report: 'backBtn', map: 'mapBack' };
+  const ORDER = ['what', 'where', 'cash', 'report', 'details', 'map'];
+  const screens = { what: $('stepWhat'), where: $('stepWhere'), cash: $('stepCash'), report: report, details: $('details'), map: mapScreen };
+  const firstFocus = { what: 'whatTitle', where: 'whereTitle', cash: 'cashTitle', report: 'backBtn', details: 'detailsTitle', map: 'mapBack' };
   function show(name) {
     const at = ORDER.indexOf(name);
     screens[name].inert = false;
@@ -478,7 +478,7 @@
     clearInterval(state.timer);
     state.run++;
     show('cash');
-    setTimeout(() => { if (app.dataset.screen !== 'report' && app.dataset.screen !== 'map') ring.stop(); }, 600);
+    setTimeout(() => { if (!['report', 'details', 'map'].includes(app.dataset.screen)) ring.stop(); }, 600);
   });
 
   /* Check: read the map around the spot (once; it's kept for a week), scan, score every idea, then reveal
@@ -564,13 +564,14 @@
     ring.fill(r.score);
   }
 
-  /* Your other ideas sit in a list further down; tap one to see its report. */
+  /* Your other ideas are listed in the details; tap one to see its report. */
   function showIdea(id) {
     const r = state.results.find((x) => x.business.id === id);
     if (!r || r === state.result) return;
     state.result = r;
+    $('reportScroll').scrollTo({ top: 0 });
     reveal(r);
-    $('reportScroll').scrollTo({ top: 0, behavior: 'smooth' });
+    show('report');
   }
   $('mine').addEventListener('click', (e) => {
     const b = e.target.closest('[data-biz]');
@@ -820,12 +821,24 @@
   }
 
   const openMapHere = () => state.result && openMap(LAYER_FOR[state.result.pillars[state.active].key]);
-  $('mapBtn').addEventListener('click', openMapHere);
   $('mapLink').addEventListener('click', openMapHere);
   $('mapBack').addEventListener('click', () => {
+    show('details');
+    setTimeout(() => { if (app.dataset.screen !== 'map') smap.stop(); }, 600);
+  });
+
+  /* ---------- details ---------- */
+  /* The rows behind the open check (they follow the card you're on), where the numbers come from,
+     and other ideas and streets. */
+  $('detailsBtn').addEventListener('click', () => {
+    if (!state.result || report.dataset.state !== 'done') return;
+    renderList(state.result, false);
+    $('detailsScroll').scrollTop = 0;
+    show('details');
+  });
+  $('detailsBack').addEventListener('click', () => {
     show('report');
     ring.start();
-    setTimeout(() => { if (app.dataset.screen !== 'map') smap.stop(); }, 600);
   });
 
   $('layers').addEventListener('click', (e) => {

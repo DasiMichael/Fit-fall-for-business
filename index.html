@@ -145,7 +145,7 @@
             <nav class="nav">
               <button class="float-btn back-btn" id="backBtn" type="button" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
               <span class="nav-actions">
-                <button class="nav-icon" id="mapBtn" type="button" aria-label="Street map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5L3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/></svg></button>
+                <button class="nav-icon" id="detailsBtn" type="button" aria-label="Details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5H20M9.5 12H20M9.5 17.5H20"/><path d="M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></svg></button>
                 <button class="nav-icon" id="shareBtn" type="button" aria-label="Copy summary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
               </span>
             </nav>
@@ -169,13 +169,6 @@
               <div class="cards" id="cards" role="region" aria-roledescription="carousel" aria-label="Five checks"></div>
               <div class="pager" id="pager" role="tablist" aria-label="Choose a check"></div>
 
-              <div class="section-head">
-                <h3 class="section-label" id="listTitle"></h3>
-                <button class="section-link" id="mapLink" type="button">See on map</button>
-              </div>
-              <div class="rows rows-static" id="pillarRows"></div>
-              <div class="sources" id="listSources" aria-label="Where these numbers come from"></div>
-
               <h3 class="section-label" id="fieldTitle">Seen it yourself?</h3>
               <form class="field-card" id="fieldForm" novalidate aria-labelledby="fieldTitle">
                 <p class="field-lead" id="fieldLead"></p>
@@ -186,16 +179,34 @@
                 <button class="cta field-save" type="submit">Save and re-check</button>
                 <button class="field-clear" id="fieldClear" type="button" hidden>Remove my check</button>
               </form>
-
-              <h3 class="section-label" id="mineTitle">Your other ideas</h3>
-              <div class="rows" id="mine"></div>
-
-              <h3 class="section-label" id="altHereTitle">Other ideas for this street</h3>
-              <div class="rows" id="altHere"></div>
-
-              <h3 class="section-label" id="altElseTitle"></h3>
-              <div class="rows" id="altElse"></div>
             </div>
+          </div>
+        </section>
+
+        <!-- Details: the rows behind the open check, where the numbers come from, and other ideas and streets -->
+        <section class="screen screen-details" id="details" data-pos="next" aria-label="Details" inert>
+          <div class="scroll" id="detailsScroll">
+            <nav class="nav">
+              <button class="float-btn back-btn" id="detailsBack" type="button" aria-label="Back to report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            </nav>
+
+            <h2 class="home-title" id="detailsTitle" tabindex="-1">Details</h2>
+
+            <div class="section-head">
+              <h3 class="section-label" id="listTitle"></h3>
+              <button class="section-link" id="mapLink" type="button">See on map</button>
+            </div>
+            <div class="rows rows-static" id="pillarRows"></div>
+            <div class="sources" id="listSources" aria-label="Where these numbers come from"></div>
+
+            <h3 class="section-label" id="mineTitle">Your other ideas</h3>
+            <div class="rows" id="mine"></div>
+
+            <h3 class="section-label" id="altHereTitle">Other ideas for this street</h3>
+            <div class="rows" id="altHere"></div>
+
+            <h3 class="section-label" id="altElseTitle"></h3>
+            <div class="rows" id="altElse"></div>
           </div>
         </section>
 
@@ -206,7 +217,7 @@
           </div>
 
           <div class="map-top" id="mapTop">
-            <button class="float-btn back-btn" id="mapBack" type="button" aria-label="Back to report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="float-btn back-btn" id="mapBack" type="button" aria-label="Back to details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
             <p class="map-title"><i aria-hidden="true"></i><span id="mapContext"></span></p>
           </div>
 

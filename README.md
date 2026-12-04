@@ -20,7 +20,7 @@ The five blend into a fit score out of 100. Two deal-breakers cap it: a shop tha
 
 A pin inside a ring uses that sample street's data, adjusted for where the pin is. A pin away from the main road gets fewer passers-by and cheaper rent. Nearer to dense streets, it gets more homes (and a few more rivals). Flood zones and jam spots near the pin change its flooding and traffic. The street the map says the pin is on decides whether it is on the main road. A pin outside every ring has no data yet: the card names the nearest sample area and offers to go there.
 
-The report ranks your ideas by fit score; tap one to see its five checks. The map button opens a full-screen street map with three layers (rivals, buyers, friction) and a sheet you drag or tap between three heights.
+The report shows the fit score and five check cards. The details button opens the rows behind the card you're on, where each number comes from, your other ideas (ranked by fit score; tap one to see its report), and other ideas and streets to try. "See on map" there opens a full-screen street map with three layers (rivals, buyers, friction) and a sheet you drag or tap between three heights.
 
 ## Where the numbers come from
 

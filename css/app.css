@@ -362,6 +362,8 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
 .section-link { font-size: 13px; font-weight: 600; color: var(--warm-text); padding: 4px 0; }
 
 #pillarRows { transition: opacity 0.18s; }
+#detailsTitle:focus { outline: none; }
+#detailsTitle + .section-head { margin-top: 20px; }
 
 /* ---------- street map ---------- */
 
