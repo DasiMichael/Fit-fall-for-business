@@ -287,9 +287,7 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
 
 /* ---------- report ---------- */
 
-.nav { display: flex; align-items: center; justify-content: space-between; height: 44px; margin: 0 -6px; }
-.nav-back { display: inline-flex; align-items: center; gap: 2px; height: 44px; padding-right: 8px; font-size: 17px; font-weight: 500; color: rgba(255, 255, 255, 0.86); }
-.nav-back svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 48px; margin: 0 calc(16px - var(--pad)); }
 .nav-actions { display: flex; gap: 8px; }
 .nav-icon { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); }
 .nav-icon svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -421,8 +419,10 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
 .float-btn { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; }
 .float-btn svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; margin-left: -2px; }
 .float-btn:active { transform: scale(0.94); }
+/* One back button for every screen: the one on the Where map. */
+.back-btn { width: 48px; height: 48px; }
 .map-title {
-  min-width: 0; height: 44px; margin: 0; padding: 0 16px 0 14px; border-radius: 22px;
+  min-width: 0; height: 48px; margin: 0; padding: 0 16px 0 14px; border-radius: 24px;
   display: inline-flex; align-items: center; gap: 10px;
   font-size: 14px; font-weight: 600;
 }
@@ -573,7 +573,6 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
 .search-clear { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--text-2); }
 .search-clear[hidden] { display: none; }
 .search-clear svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
-.where-top .float-btn { width: 48px; height: 48px; }
 
 .search-results {
   position: absolute; z-index: 1001; top: calc(var(--top) + 58px); left: 16px; right: 16px;
