@@ -307,7 +307,7 @@
     } else {
       const finding = where.ok && state.follow && !live && !liveFailed && app.dataset.screen === 'where';
       row.innerHTML = `<span class="row-ico">${icon('pin')}</span>
-        <span class="row-main"><span class="row-title">${finding ? 'Finding your location…' : 'Tap the map to pick a spot'}</span><span class="row-sub">${finding ? 'Or tap the map, search, or pick a sample street' : 'Or search, or pick a sample street below'}</span></span>`;
+        <span class="row-main"><span class="row-title">${finding ? 'Finding your location…' : 'Tap the map to pick a spot'}</span></span>`;
     }
     $('spotChips').querySelectorAll('[data-loc]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.loc === state.loc)));
   }
@@ -491,7 +491,6 @@
     show('report');
     $('reportScroll').scrollTo({ top: 0, behavior: quick ? 'smooth' : 'auto' });
     report.dataset.state = 'scanning';
-    $('context').textContent = many ? `${picked.length} ideas · ${L.street}, ${L.area}` : `${picked[0].name} · ${L.street}, ${L.area}`;
     ring.onProgress = null;
     ring.scan();
 
@@ -552,7 +551,6 @@
 
   function reveal(r) {
     state.active = 0;
-    $('context').textContent = `${r.business.name} · ${r.location.street}, ${r.location.area}`;
     renderCards(r);
     renderList(r, false);
     renderField(r);

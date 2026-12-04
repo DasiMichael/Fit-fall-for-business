@@ -131,7 +131,6 @@ svg { display: block; }
   font-size: 13px; font-weight: 600; letter-spacing: 0.01em;
   color: var(--text-2); margin: 30px 4px 10px;
 }
-.fineprint { font-size: 12px; color: var(--text-3); text-align: center; margin: 30px 8px 0; line-height: 1.45; }
 
 .rows { display: flex; flex-direction: column; gap: 8px; }
 .row {
@@ -190,7 +189,6 @@ button.row:active { transform: scale(0.985); }
   border: 2px dotted rgba(255, 255, 255, 0.55);
   background: radial-gradient(circle at 50% 2px, var(--warm) 0 2px, transparent 2.5px);
 }
-.chip-city { font-size: 13px; font-weight: 600; color: var(--text-2); background: var(--surface); padding: 6px 12px; border-radius: 999px; }
 .home-title { font-size: 34px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; margin: 6px 0 8px; max-width: 290px; }
 .home-lede { font-size: 15px; color: var(--text-2); margin: 0 0 22px; }
 
@@ -292,7 +290,6 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
 .nav-icon { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); }
 .nav-icon svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-.context { text-align: center; font-size: 14px; color: var(--text-2); margin: 4px 0 0; }
 
 /* Your ideas, best fit first: tap one to see its report. */
 .biz-switch {
@@ -524,7 +521,6 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
 .field-save { margin-top: 4px; height: 50px; font-size: 16px; }
 .field-clear { align-self: center; padding: 6px 10px; font-size: 14px; font-weight: 600; color: var(--warm-text); }
 .field-clear[hidden] { display: none; }
-.field-fine { margin: 0; text-align: center; font-size: 12px; color: var(--text-3); }
 
 /* ---------- where: a real map ---------- */
 
