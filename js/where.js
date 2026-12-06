@@ -39,8 +39,8 @@
     opts.spots.forEach(function (s) {
       L.circle([s.lat, s.lng], {
         radius: opts.cover, interactive: false,
-        color: '#ff8a3d', weight: 1, opacity: 0.5, dashArray: '2 6',
-        fillColor: '#ff8a3d', fillOpacity: 0.05
+        color: '#1fa463', weight: 1, opacity: 0.5, dashArray: '2 6',
+        fillColor: '#1fa463', fillOpacity: 0.05
       }).addTo(map);
       L.marker([s.lat, s.lng], {
         keyboard: false,
@@ -142,7 +142,7 @@
     this.watchId = navigator.geolocation.watchPosition(function (p) {
       var at = [p.coords.latitude, p.coords.longitude], acc = p.coords.accuracy || 0;
       if (!self.me) {
-        self.meRing = L.circle(at, { radius: acc, interactive: false, stroke: false, fillColor: '#0a84ff', fillOpacity: 0.12 }).addTo(self.map);
+        self.meRing = L.circle(at, { radius: acc, interactive: false, stroke: false, fillColor: '#1fa463', fillOpacity: 0.12 }).addTo(self.map);
         self.me = L.marker(at, {
           interactive: false, keyboard: false, zIndexOffset: 900,
           icon: L.divIcon({ className: 'me-marker', html: '<span class="me-dot"></span>', iconSize: [18, 18], iconAnchor: [9, 9] })

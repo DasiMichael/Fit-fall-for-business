@@ -151,9 +151,9 @@
 
       var x = c + d.x, y = c + d.y;
       if (warm > 0) {
-        /* Orange on the inner rows, pink-red on the outer ones. */
+        /* Bright green on the inner rows, deeper corporate green on the outer ones. */
         var mix = d.k / (ROWS - 1);
-        var r = 255, g = Math.round(168 - 90 * mix), b = Math.round(64 + 40 * mix);
+        var r = Math.round(79 - 60 * mix), g = Math.round(205 - 70 * mix), b = Math.round(138 - 50 * mix);
         ctx.shadowColor = 'rgba(' + r + ',' + g + ',' + b + ',0.9)';
         ctx.shadowBlur = 10 * warm;
         ctx.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + (0.55 + 0.45 * warm) + ')';

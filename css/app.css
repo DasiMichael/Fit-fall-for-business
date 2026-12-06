@@ -9,24 +9,24 @@
   --text: #fff;
   --text-2: rgba(235, 235, 245, 0.62);
   --text-3: rgba(235, 235, 245, 0.34);
-  --warm: #ff8a3d;
-  --warm-text: #ffa266;
-  --pink: #ff3d6e;
+  --warm: #1fa463;
+  --warm-text: #4fc58a;
+  --pink: #0f7d4a;
   --ease: cubic-bezier(0.32, 0.72, 0, 1);
   --top: 54px;
   --pad: 20px;
   --card-w: 236px;
   --glow:
-    radial-gradient(90% 60% at 88% 100%, rgba(255, 140, 60, 0.95) 0%, rgba(255, 140, 60, 0) 70%),
-    radial-gradient(120% 75% at 0% 100%, rgba(236, 32, 98, 0.95) 0%, rgba(236, 32, 98, 0) 70%),
-    linear-gradient(180deg, #1b0b12 0%, #3d0d22 38%, #9e1a4c 72%, #e0335f 100%);
+    radial-gradient(90% 60% at 88% 100%, rgba(52, 199, 120, 0.95) 0%, rgba(52, 199, 120, 0) 70%),
+    radial-gradient(120% 75% at 0% 100%, rgba(15, 125, 74, 0.95) 0%, rgba(15, 125, 74, 0) 70%),
+    linear-gradient(180deg, #07140d 0%, #0b2e1c 38%, #0f6b40 72%, #1fa463 100%);
   color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 body {
-  background: radial-gradient(60% 50% at 70% 40%, rgba(255, 70, 90, 0.07), transparent 70%), #050505;
+  background: radial-gradient(60% 50% at 70% 40%, rgba(31, 164, 99, 0.07), transparent 70%), #050505;
   color: var(--text);
   font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
   font-feature-settings: "cv11", "ss01";
@@ -75,7 +75,7 @@ svg { display: block; }
     0 0 0 11px #121214,
     0 0 0 12px #2c2c30,
     0 40px 120px rgba(0, 0, 0, 0.7),
-    0 0 120px rgba(255, 70, 90, 0.08);
+    0 0 120px rgba(31, 164, 99, 0.08);
 }
 .island {
   position: absolute; z-index: 40; top: 11px; left: 50%;
@@ -184,8 +184,8 @@ button.row:active { transform: scale(0.985); }
   transition: border-color 0.25s, background 0.25s;
 }
 .row[aria-checked="true"], .row.on {
-  border-color: rgba(255, 138, 61, 0.7);
-  background: linear-gradient(rgba(255, 80, 90, 0.1), rgba(255, 80, 90, 0.03)), var(--surface);
+  border-color: rgba(31, 164, 99, 0.7);
+  background: linear-gradient(rgba(31, 164, 99, 0.1), rgba(31, 164, 99, 0.03)), var(--surface);
 }
 .row[aria-checked="true"] .row-radio {
   border-color: transparent;
@@ -229,7 +229,7 @@ button.row:active { transform: scale(0.985); }
 .pill svg { width: 20px; height: 20px; }
 .pill:active { transform: scale(0.96); }
 .pill[aria-checked="true"]::before { opacity: 1; }
-.pill[aria-checked="true"] { box-shadow: 0 8px 24px rgba(255, 61, 110, 0.25); }
+.pill[aria-checked="true"] { box-shadow: 0 8px 24px rgba(31, 164, 99, 0.25); }
 
 /* Your own business: type it, add it, and say which kind of shop it works like. */
 .add { display: flex; gap: 10px; }
@@ -240,7 +240,7 @@ button.row:active { transform: scale(0.985); }
   transition: border-color 0.25s;
 }
 .add-input::placeholder { color: var(--text-3); }
-.add-input:focus { outline: none; border-color: rgba(255, 138, 61, 0.7); }
+.add-input:focus { outline: none; border-color: rgba(31, 164, 99, 0.7); }
 .add-btn {
   flex: none; height: 52px; padding: 0 20px; border-radius: 16px;
   background: #fff; color: #000; font-size: 15px; font-weight: 700;
@@ -253,7 +253,7 @@ button.row:active { transform: scale(0.985); }
 .like select {
   -webkit-appearance: none; appearance: none;
   border: 0; padding: 2px 16px 2px 0; margin-left: 2px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%23ffa266' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right center / 12px no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%234fc58a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right center / 12px no-repeat;
   color: var(--warm-text); font: inherit; font-weight: 600; cursor: pointer;
 }
 .like select:focus-visible { outline: 2px solid var(--warm); outline-offset: 2px; border-radius: 4px; }
@@ -305,7 +305,7 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
 .steps { display: flex; justify-content: center; gap: 8px; margin-bottom: 20px; }
 .steps i { width: 6px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.24); }
 .steps i.done { background: rgba(255, 255, 255, 0.7); }
-.steps i.on { width: 20px; background: linear-gradient(90deg, var(--pink), var(--warm)); box-shadow: 0 0 10px rgba(255, 110, 80, 0.5); }
+.steps i.on { width: 20px; background: linear-gradient(90deg, var(--pink), var(--warm)); box-shadow: 0 0 10px rgba(31, 164, 99, 0.5); }
 
 /* ---------- report ---------- */
 
@@ -457,7 +457,7 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
 .seg-thumb {
   position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / 3);
   border-radius: 11px; background: var(--glow);
-  box-shadow: 0 6px 18px rgba(255, 61, 110, 0.25);
+  box-shadow: 0 6px 18px rgba(31, 164, 99, 0.25);
   transform: translateX(calc(100% * var(--i)));
   transition: transform 0.4s var(--ease);
 }
@@ -469,7 +469,7 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
 .stat-value { display: block; font-size: 22px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .stat-label { display: block; font-size: 12px; color: var(--text-2); margin-top: 4px; line-height: 1.35; }
 
-.row.sel { border-color: rgba(255, 138, 61, 0.7); background: linear-gradient(rgba(255, 80, 90, 0.1), rgba(255, 80, 90, 0.03)), var(--surface); }
+.row.sel { border-color: rgba(31, 164, 99, 0.7); background: linear-gradient(rgba(31, 164, 99, 0.1), rgba(31, 164, 99, 0.03)), var(--surface); }
 #mapRows { transition: opacity 0.18s; }
 #mapRows.fading { opacity: 0; }
 #pillarRows.fading { opacity: 0; }
@@ -494,7 +494,7 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
 }
 .src::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--text-3); }
 .src-live::before { background: #4cd964; box-shadow: 0 0 6px rgba(76, 217, 100, 0.7); }
-.src-field::before { background: var(--warm); box-shadow: 0 0 6px rgba(255, 138, 61, 0.7); }
+.src-field::before { background: #ffb020; box-shadow: 0 0 6px rgba(255, 176, 32, 0.7); }
 
 /* Field check: what you counted, and the rent you were quoted. */
 .field-card {
@@ -510,7 +510,7 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
   transition: border-color 0.25s;
 }
 .field-input input::placeholder { color: var(--text-3); }
-.field-input input:focus { outline: none; border-color: rgba(255, 138, 61, 0.7); }
+.field-input input:focus { outline: none; border-color: rgba(31, 164, 99, 0.7); }
 .field-error { margin: 0; font-size: 13px; color: #ff6b6b; }
 .field-error[hidden] { display: none; }
 .field-save { margin-top: 6px; height: 52px; font-size: 16px; }
@@ -552,7 +552,7 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
   border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
   transition: border-color 0.2s;
 }
-.search:focus-within { border-color: rgba(255, 138, 61, 0.7); }
+.search:focus-within { border-color: rgba(31, 164, 99, 0.7); }
 .search > svg { flex: none; width: 19px; height: 19px; fill: none; stroke: var(--text-2); stroke-width: 2.2; stroke-linecap: round; }
 .search input {
   flex: 1; min-width: 0; height: 100%; border: 0; background: none; outline: none;
@@ -589,7 +589,7 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
 .spot-marker { overflow: visible; }
 .spot-dot {
   position: absolute; inset: 0; border-radius: 50%; background: #fff;
-  box-shadow: 0 0 0 4px rgba(255, 138, 61, 0.35), 0 2px 8px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 0 4px rgba(31, 164, 99, 0.35), 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 .spot-label {
   position: absolute; left: 20px; top: -2px; white-space: nowrap;
@@ -602,7 +602,7 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
   position: absolute; left: 2px; top: 2px; width: 30px; height: 30px;
   border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
   background: linear-gradient(135deg, var(--pink), var(--warm));
-  box-shadow: -2px 4px 14px rgba(255, 61, 110, 0.5);
+  box-shadow: -2px 4px 14px rgba(31, 164, 99, 0.5);
   display: grid; place-items: center;
 }
 .pin-head i { width: 11px; height: 11px; border-radius: 50%; background: #fff; }
@@ -619,16 +619,16 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
 /* You, live: a blue dot that moves as you do. */
 .me-marker { overflow: visible; }
 .me-dot {
-  position: absolute; inset: 0; border-radius: 50%; background: #0a84ff;
+  position: absolute; inset: 0; border-radius: 50%; background: var(--warm);
   border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 .me-dot::after {
   content: ""; position: absolute; inset: -9px; border-radius: 50%;
-  background: rgba(10, 132, 255, 0.35); animation: me-pulse 2s ease-out infinite;
+  background: rgba(31, 164, 99, 0.35); animation: me-pulse 2s ease-out infinite;
 }
 @keyframes me-pulse { from { transform: scale(0.4); opacity: 1; } to { transform: scale(1.3); opacity: 0; } }
 #locateBtn svg { color: #fff; }
-#locateBtn.on svg { color: #0a84ff; stroke: #0a84ff; }
+#locateBtn.on svg { color: var(--warm-text); stroke: var(--warm-text); }
 
 /* The drawer at the bottom: where your pin is, the sample streets, and Next. Drag it down (or tap the handle)
    and the title and the sample streets fold away, leaving the street and Next; drag up to bring them back.
@@ -687,7 +687,7 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
   background: var(--surface); color: var(--text-2); font-size: 13px; font-weight: 600; white-space: nowrap;
   border: 1px solid transparent; transition: border-color 0.2s, color 0.2s;
 }
-.spot-chip[aria-pressed="true"] { color: #fff; border-color: rgba(255, 138, 61, 0.7); background: linear-gradient(rgba(255, 80, 90, 0.12), rgba(255, 80, 90, 0.04)), var(--surface); }
+.spot-chip[aria-pressed="true"] { color: #fff; border-color: rgba(31, 164, 99, 0.7); background: linear-gradient(rgba(31, 164, 99, 0.12), rgba(31, 164, 99, 0.04)), var(--surface); }
 .where-card .steps { margin: 24px 0 20px; }
 
 /* ---------- sizes ---------- */

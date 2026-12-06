@@ -322,7 +322,7 @@
     ctx.fillText(text, x, y);
   }
 
-  function warm(t) { return '255,' + Math.round(160 - 95 * t) + ',' + Math.round(60 + 45 * t); }
+  function warm(t) { return Math.round(79 - 55 * t) + ',' + Math.round(205 - 60 * t) + ',' + Math.round(138 - 40 * t); }
 
   StreetMap.prototype.draw = function (now) {
     if (!this.sheets) return;
@@ -451,9 +451,9 @@
       ctx.globalAlpha = 1;
     }
 
-    /* The site you're checking: a white dot with a warm pulse. */
+    /* The site you're checking: a white dot with a green pulse. */
     var t2 = reduced ? 0.35 : (now % 2000) / 2000;
-    ctx.strokeStyle = 'rgba(255,160,90,' + (0.75 * (1 - t2)).toFixed(3) + ')';
+    ctx.strokeStyle = 'rgba(79,197,138,' + (0.75 * (1 - t2)).toFixed(3) + ')';
     ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.arc(cx, cy, 6 + 16 * t2, 0, TAU); ctx.stroke();
     ctx.shadowColor = 'rgba(255,255,255,0.9)'; ctx.shadowBlur = 10;
